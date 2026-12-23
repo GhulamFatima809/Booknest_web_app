@@ -1,1 +1,76 @@
-<!--Home page  -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookNest - Home</title>
+</head>
+<body>
+    <!--Home page  -->
+    <header>
+        <a href="index.html">BookNest</a>
+    
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="reading_list.html">Reading List</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    </header>
+    <main>
+        <!-- for search box and button we use one section -->
+        <section>
+            <h1>Find your next book</h1>
+            <!-- for search box and search button we use form -->
+             <form>
+                <label for="search">Search by title or author</label>
+                <input type="search" id="search" name="search">
+                <button type="submit">Search</button>
+             </form>
+        </section>
+        <!-- for featured books, sort by, has cover we use one separate section -->
+         <section>
+            <h2>Featured Books</h2>
+            <label for="sort">Sort by</label>
+            <!-- using a select tag to only pick a choic you make -->
+             <select name="sort" id="sort">
+                <option value="relevance">Relevance</option>
+                <option value="newest">Newest</option>
+                <option value="oldest">Oldest</option>
+            </select>
+                <input type="checkbox" id="has-cover" name="has-cover">
+                 <label for="has-cover">Has cover</label>
+                 <article>
+                    
+                    <img src="assets/cover.png" alt="cover of book title" width="150">
+                    <h3><a href="book.html">Book title</a></h3>
+                    <p>Author name</p>
+                    <p>Year</p>
+                 </article>
+                 <article>
+                    <img src="assets/cover.png" alt="cover of book title" width="150">
+                    <h3><a href="book.html">Book title</a></h3>
+                    <p>Author name</p>
+                    <p>Year</p>
+                 </article>
+                 <article>
+                    <img src="assets/cover.png" alt="cover of book title" width="150">
+                    <h3><a href="book.html">Book title</a></h3>
+                    <p>Author name</p>
+                    <p>Year</p>
+                 </article>
+                 <article>
+                    <img src="assets/cover.png" alt="cover of book title" width="150">
+                    <h3><a href="book.html">Book title</a></h3>
+                    <p>Author name</p>
+                    <p>Year</p>
+                 </article>
+             
+         </section>
+    </main>
+    <footer>
+        <p>&copy 2026 BookNest</p>
+    </footer>
+</body>
+</html>
