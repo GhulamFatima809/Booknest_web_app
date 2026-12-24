@@ -4,11 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BookNest - Reading list</title>
+    <link rel="stylesheet" href="css/base.css">
 </head>
 <body>
     <!-- reading list page -->
     <header>
         <a href="index.html">BookNest</a>
+        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
     
     <nav>
         <ul>
@@ -20,8 +22,9 @@
     </header>
     <main>
         <h1>My reading list</h1>
-        <article>
+        <article class="book-row">
             <img src="assets/cover.png" alt="cover picture of book" width="80">
+            <div>
             <h2>Book title</h2>
             <p>Author name</p>
             <!-- reading status label "for" must match select "id", each books needs a diff Id -->
@@ -32,9 +35,11 @@
                 <option value="finished">Finished</option>
             </select>
             <button type="button">Remove</button>
+            </div>
         </article>
-        <article>
+        <article class="book-row">
             <img src="assets/cover.png" alt="cover picture of book" width="80">
+            <div>
             <h2>Book title</h2>
             <p>Author name</p>
             <label for="status-2">Status</label>
@@ -44,9 +49,11 @@
                 <option value="finished">Finished</option>
             </select>
             <button type="button">Remove</button>
+            </div>
         </article>
-        <article>
+        <article class="book-row">
             <img src="assets/cover.png" alt="cover picture of book" width="80">
+            <div>
             <h2>Book title</h2>
             <p>Author name</p>
             <label for="status-3">Status</label>
@@ -56,6 +63,7 @@
                 <option value="finished">Finished</option>
             </select>
             <button type="button">Remove</button>
+            </div>
         </article>
        
        
@@ -64,5 +72,6 @@
     <footer>
         <p>&copy; 2026 BookNest</p>
     </footer>
+    <script src="js/menu.js"></script>
 </body>
 </html>

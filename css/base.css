@@ -1,1 +1,271 @@
-/* Booknest styles  */
+/* import font from google */
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700&display=swap");
+/* variables for the whole page */
+:root {
+  /* clrz */
+  --color-main: #3a3a3a;     
+  --color-bar: #e2e2e2;     
+  --color-bg: #f5f5f5;     
+  --color-card: #ffffff;   
+  --color-text: #2b2b2b;    
+  /* fonts */
+  --font-heading: "Montserrat", Arial, sans-serif;
+  --font-body: "Lato", Arial, sans-serif;
+
+  /* spacing */
+  --space-small: 8px;
+  --space-medium: 16px;
+  --space-large: 32px;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+/* header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--color-bar);
+  padding: var(--space-medium) var(--space-large);
+}
+
+header a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+header a:hover {
+  text-decoration: underline;
+}
+
+/* Booknest name */
+header > a {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* page links */
+nav ul {
+  display: flex;
+  gap: var(--space-large);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* page content */
+* {
+  box-sizing: border-box;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-medium);
+}
+/* home page(full pwidht hero section */
+main.home {
+  max-width: none;
+  padding: 0;
+}
+
+.books {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-medium);
+}
+/* hero */
+.hero {
+  background: var(--color-card);
+  text-align: center;
+  padding: var(--space-large) var(--space-medium);
+}
+
+.hero form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-small);
+}
+
+.hero input {
+  width: 100%;
+  max-width: 400px;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #767676;
+  border-radius: 6px;
+}
+
+main button {
+  background: var(--color-main);
+  color: white;
+  font-size: 16px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+/* book grid */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-medium);
+  margin-top: var(--space-medium);
+}
+
+@media (min-width: 700px) {
+  .book-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .book-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* book card */
+.book-card {
+  background: var(--color-card);
+  padding: var(--space-medium);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.book-card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.book-card h3 {
+  margin: var(--space-small) 0;
+}
+
+.book-card p {
+  margin: 4px 0;
+}
+
+.book-card a {
+  color: var(--color-main);
+}
+/* book details and reading list */
+.book-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-medium);
+  background: var(--color-card);
+  padding: var(--space-medium);
+  margin: var(--space-medium) 0;
+  border-radius: 8px;
+}
+
+.book-row img {
+  max-width: 100%;
+}
+
+.book-row h1,
+.book-row h2 {
+  margin-top: 0;
+}
+.book-row button {
+  margin-top: var(--space-small);
+}
+
+select {
+  padding: var(--space-small);
+  font-size: 16px;
+}
+
+@media (max-width: 600px) {
+  .book-details {
+    flex-direction: column;
+  }
+}
+
+/* contact form */
+.contact-form {
+  max-width: 500px;
+  background: var(--color-card);
+  padding: var(--space-medium);
+  border-radius: 8px;
+}
+
+.contact-form label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  border: 1px solid #767676;
+  border-radius: 6px;
+}
+
+/* footer */
+footer {
+  background: var(--color-bar);
+  color: var(--color-text);
+  text-align: center;
+  padding: var(--space-medium);
+  margin-top: var(--space-large);
+}
+
+footer a {
+  color: var(--color-text);
+}
+/* hamburger menu */
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--color-text);
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-wrap: wrap;
+    padding: var(--space-medium);
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    width: 100%;
+  }
+
+  nav.open {
+    display: block;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: var(--space-medium);
+    padding-top: var(--space-medium);
+  }
+}
