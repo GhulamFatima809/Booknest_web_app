@@ -4,11 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BookNest - Home</title>
+    <link rel="stylesheet" href="css/base.css">
 </head>
 <body>
     <!--Home page  -->
     <header>
         <a href="index.html">BookNest</a>
+        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
     
     <nav>
         <ul>
@@ -18,9 +20,9 @@
         </ul>
     </nav>
     </header>
-    <main>
+    <main class="home">
         <!-- for search box and button we use one section -->
-        <section>
+        <section class="hero">
             <h1>Find your next book</h1>
             <!-- for search box and search button we use form -->
              <form>
@@ -30,7 +32,7 @@
              </form>
         </section>
         <!-- for featured books, sort by, has cover we use one separate section -->
-         <section>
+         <section class="books">
             <h2>Featured Books</h2>
             <label for="sort">Sort by</label>
             <!-- using a select tag to only pick a choic you make -->
@@ -41,36 +43,39 @@
             </select>
                 <input type="checkbox" id="has-cover" name="has-cover">
                  <label for="has-cover">Has cover</label>
-                 <article>
+                 <div class="book-grid">
+                 <article class="book-card">
                     
                     <img src="assets/cover.png" alt="cover of book title" width="150">
                     <h3><a href="book.html">Book title</a></h3>
                     <p>Author name</p>
                     <p>Year</p>
                  </article>
-                 <article>
+                 <article class="book-card">
                     <img src="assets/cover.png" alt="cover of book title" width="150">
                     <h3><a href="book.html">Book title</a></h3>
                     <p>Author name</p>
                     <p>Year</p>
                  </article>
-                 <article>
+                 <article class="book-card">
                     <img src="assets/cover.png" alt="cover of book title" width="150">
                     <h3><a href="book.html">Book title</a></h3>
                     <p>Author name</p>
                     <p>Year</p>
                  </article>
-                 <article>
+                 <article class="book-card">
                     <img src="assets/cover.png" alt="cover of book title" width="150">
                     <h3><a href="book.html">Book title</a></h3>
                     <p>Author name</p>
                     <p>Year</p>
                  </article>
+                 </div>
              
          </section>
     </main>
     <footer>
         <p>&copy; 2026 BookNest</p>
     </footer>
+    <script src="js/menu.js"></script>
 </body>
 </html>

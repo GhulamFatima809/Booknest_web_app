@@ -4,11 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BookNest - Book details</title>
+    <link rel="stylesheet" href="css/base.css">
 </head>
 <body>
     <!--Book details page.  -->
     <header>
         <a href="index.html">BookNest</a>
+        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
    
     <nav>
         <ul>
@@ -20,8 +22,9 @@
      </header>
     <main>
         <a href="index.html">Back to results</a>
-        <article>
+        <article class="book-row book-details">
             <img src="assets/cover.png" alt="cover picture of the book" width="300">
+            <div>
             <h1>Book title</h1>
             <p>Author name</p>
             <h2>Description</h2>
@@ -33,11 +36,13 @@
                 <li>School</li>
             </ul>
             <button type="button">Add to reading list</button>
+            </div>
         </article>
         
     </main>
     <footer>
         <p>&copy; 2026 BookNest</p>
     </footer>
+    <script src="js/menu.js"></script>
 </body>
 </html>
