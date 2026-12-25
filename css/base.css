@@ -221,6 +221,25 @@ select {
   border: 1px solid #767676;
   border-radius: 6px;
 }
+/* loading spinner */
+.spinner::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-right: var(--space-small);
+  vertical-align: middle;
+  border: 3px solid var(--color-bar);
+  border-top-color: var(--color-main);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 
 /* footer */
 footer {
