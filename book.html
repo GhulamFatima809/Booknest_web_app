@@ -21,16 +21,16 @@
     </nav>
      </header>
     <main>
-        <a href="index.html">Back to results</a>
+        <a id="back-link" href="index.html">Back to results</a>
         <article class="book-row book-details">
-            <img src="assets/cover.png" alt="cover picture of the book" width="300">
+            <img src="assets/cover.png" alt="cover picture of the book" width="300" id="cover">
             <div>
-            <h1>Book title</h1>
-            <p>Author name</p>
+            <h1 id="title">Book title</h1>
+            <p id="author">Author name</p>
             <h2>Description</h2>
-            <p>A few lines about the book.</p>
+            <p id="description">A few lines about the book.</p>
             <h2>Subjects</h2>
-            <ul>
+            <ul id="subjects">
                 <li>Fantasy</li>
                 <li>Magic</li>
                 <li>School</li>
@@ -44,5 +44,6 @@
         <p>&copy; 2026 BookNest</p>
     </footer>
     <script src="js/menu.js"></script>
+    <script src="js/book.js" type="module"></script>
 </body>
 </html>
