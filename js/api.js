@@ -14,3 +14,23 @@ export async function searchBooks(query) {
   const data = await response.json();
   return data.docs;
 }
+// ask openlib for one book
+export async function getBook(id) {
+  const response = await fetch(`https://openlibrary.org/works/${id}.json`);
+
+  if (!response.ok) {
+    throw new Error("Could not get book");
+  }
+
+  return response.json();
+}
+// ask open lib for one author
+export async function getAuthor(key) {
+  const response = await fetch(`https://openlibrary.org${key}.json`);
+
+  if (!response.ok) {
+    throw new Error("Could not get author");
+  }
+
+  return response.json();
+}
