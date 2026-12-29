@@ -288,3 +288,11 @@ footer a {
     padding-top: var(--space-medium);
   }
 }
+/* saved books count */
+.badge {
+  background: var(--color-main);
+  color: white;
+  font-size: 14px;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
