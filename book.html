@@ -15,7 +15,7 @@
     <nav>
         <ul>
             <li><a href="index.html">Home</a></li>
-            <li><a href="reading_list.html">Reading List</a></li>
+            <li><a href="reading_list.html">Reading List <span class="badge" id="list-count"></span></a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
     </nav>
@@ -25,13 +25,18 @@
         <article class="book-row book-details">
             <img src="assets/cover.png" alt="cover picture of the book" width="300" id="cover">
             <div>
-            <h1 id="title">Loading</h1>
-            <p id="author"></p>
+            <h1 id="title">Book title</h1>
+            <p id="author">Author name</p>
             <h2>Description</h2>
-            <p id="description"></p>
+            <p id="description">A few lines about the book.</p>
             <h2>Subjects</h2>
-            <ul id="subjects"></ul>
-            <button type="button">Add to reading list</button>
+            <ul id="subjects">
+                <li>Fantasy</li>
+                <li>Magic</li>
+                <li>School</li>
+            </ul>
+            <button type="button" id="add-btn">Add to reading list</button>
+            <p id="list-message" role="status"></p>
             </div>
         </article>
         
@@ -40,6 +45,7 @@
         <p>&copy; 2026 BookNest</p>
     </footer>
     <script src="js/menu.js"></script>
+    <script type="module" src="js/badge.js"></script>
     <script src="js/book.js" type="module"></script>
 </body>
 </html>

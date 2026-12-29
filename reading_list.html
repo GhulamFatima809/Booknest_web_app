@@ -15,56 +15,16 @@
     <nav>
         <ul>
             <li><a href="index.html">Home</a></li>
-            <li><a href="reading_list.html">Reading List</a></li>
+            <li><a href="reading_list.html">Reading List <span class="badge" id="list-count"></span></a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
     </nav>
     </header>
     <main>
         <h1>My reading list</h1>
-        <article class="book-row">
-            <img src="assets/cover.png" alt="cover picture of book" width="80">
-            <div>
-            <h2>Book title</h2>
-            <p>Author name</p>
-            <!-- reading status label "for" must match select "id", each books needs a diff Id -->
-            <label for="status-1">Status</label>
-            <select id="status-1" name="status-1">
-                <option value="want">Want to read</option>
-                <option value="reading">Reading</option>
-                <option value="finished">Finished</option>
-            </select>
-            <button type="button">Remove</button>
-            </div>
-        </article>
-        <article class="book-row">
-            <img src="assets/cover.png" alt="cover picture of book" width="80">
-            <div>
-            <h2>Book title</h2>
-            <p>Author name</p>
-            <label for="status-2">Status</label>
-            <select id="status-2" name="status-2">
-                <option value="want">Want to read</option>
-                <option value="reading">Reading</option>
-                <option value="finished">Finished</option>
-            </select>
-            <button type="button">Remove</button>
-            </div>
-        </article>
-        <article class="book-row">
-            <img src="assets/cover.png" alt="cover picture of book" width="80">
-            <div>
-            <h2>Book title</h2>
-            <p>Author name</p>
-            <label for="status-3">Status</label>
-            <select id="status-3" name="status-3">
-                <option value="want">Want to read</option>
-                <option value="reading">Reading</option>
-                <option value="finished">Finished</option>
-            </select>
-            <button type="button">Remove</button>
-            </div>
-        </article>
+        <p id="list-status" role="status"></p>
+        <div id="reading-list"></div>
+        
        
        
            
@@ -73,5 +33,7 @@
         <p>&copy; 2026 BookNest</p>
     </footer>
     <script src="js/menu.js"></script>
+    <script type="module" src="js/badge.js"></script>
+    <script type="module" src="js/reading_list.js"></script>
 </body>
 </html>
