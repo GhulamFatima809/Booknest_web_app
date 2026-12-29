@@ -1,4 +1,6 @@
 import { getBook, getAuthor } from "./api.js";
+import { addBook } from "./storage.js";
+import { updateBadge } from "./badge.js";
 
 const params = new URLSearchParams(window.location.search);
 const id = params.get("id");
@@ -48,13 +50,30 @@ async function showAuthors(book) {
     authorText.textContent = "Unknown author";
   }
 }
-// gets the book, runs two fn's above, if book can't load then it shows "sorry" page
+// saves this book when the button is clicked
+function setupAddButton(book) {
+  document.querySelector("#add-btn").addEventListener("click", () => {
+    const added = addBook({
+      id: id,
+      title: book.title,
+      author: document.querySelector("#author").textContent,
+      cover: document.querySelector("#cover").getAttribute("src"),
+      status: "want",
+    });
+    updateBadge();
 
+    document.querySelector("#list-message").textContent = added
+      ? "Added to your reading list!"
+      : "This book is already in your list.";
+  });
+}
+// gets the book, runs two fn's above, if book can't load then it shows "sorry" page
 async function loadBook() {
   try {
     const book = await getBook(id);
     showBook(book);
-    showAuthors(book);
+    await showAuthors(book);
+    setupAddButton(book);
   } catch (error) {
     document.querySelector(".book-details").textContent =
       "Sorry, we could not load this book. Please try again.";
