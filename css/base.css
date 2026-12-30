@@ -221,6 +221,11 @@ select {
   border: 1px solid #767676;
   border-radius: 6px;
 }
+.error {
+  display: block;
+  margin-top: 4px;
+  color: #b3261e;
+}
 /* loading spinner */
 .spinner::before {
   content: "";
