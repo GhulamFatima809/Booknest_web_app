@@ -1,1 +1,50 @@
-<!--Book details page  -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookNest - Book details</title>
+    <link rel="icon" href="assets/cover.png">
+    <link rel="stylesheet" href="css/base.css">
+    <!-- set dark or lite mode before the page shows -->
+    <script src="js/theme.js"></script>
+</head>
+<body>
+    <!--Book details page.  -->
+    <header>
+        <a href="index.html">BookNest</a>
+        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+   
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="reading_list.html">Reading List <span class="badge" id="list-count"></span></a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+     </header>
+    <main>
+        <a id="back-link" href="index.html">Back to results</a>
+        <article class="book-row book-details">
+            <img src="assets/cover.png" alt="cover picture of the book" width="300" id="cover">
+            <div>
+            <h1 id="title">Loading...</h1>
+            <p id="author"></p>
+            <h2>Description</h2>
+            <p id="description"></p>
+            <h2>Subjects</h2>
+            <ul id="subjects"></ul>
+            <button type="button" id="add-btn">Add to reading list</button>
+            <p id="list-message" role="status"></p>
+            </div>
+        </article>
+        
+    </main>
+    <footer>
+        <p>&copy; 2026 BookNest</p>
+    </footer>
+    <script src="js/menu.js"></script>
+    <script type="module" src="js/badge.js"></script>
+    <script src="js/book.js" type="module"></script>
+</body>
+</html>
