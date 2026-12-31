@@ -1,5 +1,6 @@
 import { getSavedBooks, removeBook, updateStatus } from "./storage.js";
 import { updateBadge } from "./badge.js";
+import { createCover, createText } from "./helpers.js";
 
 const list = document.querySelector("#reading-list");
 const listStatus = document.querySelector("#list-status");
@@ -39,6 +40,7 @@ function createRemoveButton(book) {
   button.addEventListener("click", () => {
     removeBook(book.id);
     showList();
+    list.querySelector("button")?.focus();
   });
   return button;
 }
@@ -48,28 +50,22 @@ function createRow(book) {
   const row = document.createElement("article");
   row.className = "book-row";
 
-  const cover = document.createElement("img");
-  cover.src = book.cover;
-  cover.alt = `Cover of ${book.title}`;
+  const cover = createCover(book.cover, book.title);
   cover.width = 80;
 
-  const link = document.createElement("a");
+  const link = createText("a", book.title);
   link.href = `book.html?id=${book.id}`;
-  link.textContent = book.title;
 
   const title = document.createElement("h2");
   title.append(link);
 
-  const author = document.createElement("p");
-  author.textContent = book.author;
+  const author = createText("p", book.author);
+  const select = createStatusSelect(book);
+  const label = createText("label", "Status ");
+  label.htmlFor = select.id;
 
   const details = document.createElement("div");
-  const select = createStatusSelect(book);
-  const label = document.createElement("label");
-  label.htmlFor = select.id;
-  label.textContent = "Status ";
-
-details.append(title, author, label, select, " ", createRemoveButton(book));
+  details.append(title, author, label, select, " ", createRemoveButton(book));
 
   row.append(cover, details);
   return row;

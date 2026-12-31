@@ -1,4 +1,5 @@
 import { searchBooks } from "./api.js";
+import { getCoverUrl, createCover, createText } from "./helpers.js";
 
 
 const form = document.querySelector(".hero form");
@@ -23,28 +24,17 @@ function createBookCard(book) {
   const card = document.createElement("article");
   card.className = "book-card";
 
-  const cover = document.createElement("img");
-  cover.src = book.cover_i
-    ? `https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`
-    : "assets/cover.png";
-  cover.alt = `Cover of ${book.title}`;
-
-  const link = document.createElement("a");
   const query = new URLSearchParams(window.location.search).get("q") || "";
   const id = book.key.replace("/works/", "");
+  const link = createText("a", book.title);
   link.href = `book.html?id=${id}&q=${encodeURIComponent(query)}`;
-  link.textContent = book.title;
 
   const title = document.createElement("h3");
   title.append(link);
 
-  const author = document.createElement("p");
-  author.textContent = book.author_name
-    ? book.author_name.join(", ")
-    : "Unknown author";
-
-  const year = document.createElement("p");
-  year.textContent = book.first_publish_year || "Year unknown";
+  const cover = createCover(getCoverUrl(book.cover_i, "M"), book.title);
+  const author = createText("p", book.author_name?.join(", ") || "Unknown author");
+  const year = createText("p", book.first_publish_year || "Year unknown");
 
   card.append(cover, title, author, year);
   return card;
