@@ -181,6 +181,11 @@ main button {
 .book-row img {
   max-width: 100%;
 }
+/* long words and links go to the next line on small screens */
+.book-row > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 
 .book-row h1,
 .book-row h2 {
