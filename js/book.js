@@ -1,6 +1,7 @@
 import { getBook, getAuthor } from "./api.js";
 import { addBook } from "./storage.js";
 import { updateBadge } from "./badge.js";
+import { getCoverUrl, createText } from "./helpers.js";
 
 const params = new URLSearchParams(window.location.search);
 const id = params.get("id");
@@ -17,21 +18,15 @@ function showBook(book) {
   document.querySelector("#description").textContent =
     description || "No description available.";
 
-  // use the first real cover, or keep the grey one
+  // use the first real cover, or the grey one
   const coverId = book.covers?.find((number) => number > 0);
   const cover = document.querySelector("#cover");
   cover.alt = `Cover of ${book.title}`;
-  if (coverId) {
-    cover.src = `https://covers.openlibrary.org/b/id/${coverId}-L.jpg`;
-  }
+  cover.src = getCoverUrl(coverId, "L");
 
   // show only the first 8 subjects
   const subjects = book.subjects?.slice(0, 8) || ["No subjects available"];
-  const items = subjects.map((subject) => {
-    const item = document.createElement("li");
-    item.textContent = subject;
-    return item;
-  });
+  const items = subjects.map((subject) => createText("li", subject));
   document.querySelector("#subjects").replaceChildren(...items);
 }
 

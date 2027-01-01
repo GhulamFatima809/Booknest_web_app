@@ -3,7 +3,8 @@
 /* variables for the whole page */
 :root {
   /* clrz */
-  --color-main: #3a3a3a;     
+  --color-main: #3a3a3a;
+  --color-button-text: #ffffff;   
   --color-bar: #e2e2e2;     
   --color-bg: #f5f5f5;     
   --color-card: #ffffff;   
@@ -114,7 +115,7 @@ main.home {
 
 main button {
   background: var(--color-main);
-  color: white;
+  color: var(--color-button-text);
   font-size: 16px;
   padding: 12px 24px;
   border: none;
@@ -179,6 +180,11 @@ main button {
 
 .book-row img {
   max-width: 100%;
+}
+/* long words and links go to the next line on small screens */
+.book-row > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .book-row h1,
@@ -296,8 +302,52 @@ footer a {
 /* saved books count */
 .badge {
   background: var(--color-main);
-  color: white;
+  color: var(--color-button-text);
   font-size: 14px;
   padding: 2px 8px;
   border-radius: 12px;
+}
+/* clear border shows when someone uses the keyboard */
+:focus-visible {
+    outline: 3px solid #1a5fb4;
+    outline-offset: 2px;
+}
+/* dark mode colours */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-main: #e2e2e2;
+  --color-button-text: #1f1f1f;
+  --color-bar: #2b2b2b;
+  --color-bg: #181818;
+  --color-card: #242424;
+  --color-text: #f0f0f0;
+}
+
+[data-theme="dark"] main a {
+  color: var(--color-main);
+}
+
+[data-theme="dark"] .error {
+  color: #ff8a80;
+}
+
+[data-theme="dark"] :focus-visible {
+  outline-color: #8ab4f8;
+}
+
+/* dark mode button */
+.theme-btn {
+  background: none;
+  color: var(--color-text);
+  font-size: 16px;
+  padding: 4px 12px;
+  border: 1px solid var(--color-text);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+@media (min-width: 601px) {
+  nav ul {
+    align-items: center;
+  }
 }
